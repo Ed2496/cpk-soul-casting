@@ -1,0 +1,14 @@
+# Jekyll configuration for GitHub Pages
+title: "翟氏 Cpk 鑄魂戰略報告"
+description: "閉源顧問黑手 AI · 時間差戰略 · 40年 FMEA 鑑識治理"
+url: ""
+baseurl: ""
+
+# Build settings
+markdown: kramdown
+theme: minima
+
+# Exclude files
+exclude:
+  - README.md
+  - .gitignore

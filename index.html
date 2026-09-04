@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>翟氏 Cpk 鑄魂戰略報告 · 閉源顧問黑手 AI</title>
+<style>
+:root {
+  --tq: #2DD4BF;
+  --tq-light: rgba(45, 212, 191, 0.15);
+  --tq-mid: rgba(45, 212, 191, 0.30);
+  --tq-dark: #0D9488;
+  --bg: #fafcfb;
+  --text-p: #1a1a1a;
+  --text-s: #4a4a4a;
+  --text-t: #7a7a7a;
+  --text-q: #a0a0a0;
+  --border: #e0e5e3;
+  --surface: #f5f7f6;
+  --surface-raised: #ffffff;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  background: var(--bg);
+  color: var(--text-p);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+#cpk-report {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--tq-light) 0%, transparent 50%);
+  padding-bottom: 60px;
+}
+.page {
+  display: none;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 24px 20px;
+  box-sizing: border-box;
+  animation: fadeIn 0.4s ease-out;
+}
+.page.active { display: flex; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.page-title { font-size: 22px; font-weight: 600; margin-bottom: 4px; letter-spacing: 0.5px; }
+.page-sub { font-size: 14px; color: var(--text-t); margin-bottom: 24px; }
+.diagram-wrap { width: 100%; flex: 1; display: flex; align-items: center; justify-content: center; min-height: 340px; }
+svg { width: 100%; height: 100%; max-width: 640px; }
+.tq-fill { fill: var(--tq); }
+.tq-stroke { stroke: var(--tq); }
+.tq-dark-fill { fill: var(--tq-dark); }
+.tq-light-fill { fill: var(--tq-light); }
+.tq-mid-fill { fill: var(--tq-mid); }
+.txt-p { fill: var(--text-p); }
+.txt-s { fill: var(--text-s); }
+.txt-t { fill: var(--text-t); }
+.box { stroke: var(--border); stroke-width: 1; }
+.caption { font-size: 13px; color: var(--text-q); margin-top: 12px; text-align: center; max-width: 90%; line-height: 1.5; }
+.nav-bar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  background: var(--surface-raised);
+  border-top: 1px solid var(--border);
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+  z-index: 100;
+}
+.nav-btn {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-s);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  font-size: 16px;
+}
+.nav-btn:hover { background: var(--tq-light); color: var(--tq-dark); border-color: var(--tq); }
+.dots { display: flex; gap: 8px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--border); cursor: pointer; transition: all 0.25s; }
+.dot.active { background: var(--tq); width: 28px; border-radius: 4px; }
+.page-indicator {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  font-size: 12px;
+  color: var(--text-q);
+  background: var(--surface-raised);
+  padding: 4px 12px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  z-index: 100;
+}
+@media (max-width: 480px) {
+  .page-title { font-size: 18px; }
+  .page-sub { font-size: 12px; }
+  .diagram-wrap { min-height: 280px; }
+  .nav-bar { gap: 12px; padding: 10px 16px; }
+}
+</style>
+</head>
+<body>
+
+<div id="cpk-report">
+
+<div class="page-indicator"><span id="pageNum">1</span> / 5</div>
+
+<!-- ========== PAGE 1: Cpk 時間差戰略 ========== -->
+<div class="page active" data-idx="0">
+  <div class="page-title">Cpk 時間差戰略</div>
+  <div class="page-sub">因果果因 · 在工廠與市場認知縫隙中切入市場</div>
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 560 360">
+      <ellipse cx="280" cy="180" rx="200" ry="140" fill="none" stroke="var(--tq)" stroke-width="1.5" opacity="0.15"/>
+      <ellipse cx="280" cy="180" rx="150" ry="100" fill="none" stroke="var(--tq)" stroke-width="1" opacity="0.25"/>
+
+      <g transform="translate(280,60)">
+        <rect x="-70" y="-22" width="140" height="44" rx="10" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1.5"/>
+        <text x="0" y="-4" text-anchor="middle" font-size="13" font-weight="500" class="txt-p">市場恐慌 Overbuy</text>
+        <text x="0" y="14" text-anchor="middle" font-size="10" class="txt-t">16bit VGA / 486 搶產</text>
+      </g>
+
+      <g transform="translate(440,180)">
+        <rect x="-70" y="-22" width="140" height="44" rx="10" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1.5"/>
+        <text x="0" y="-4" text-anchor="middle" font-size="13" font-weight="500" class="txt-p">流動性錯配</text>
+        <text x="0" y="14" text-anchor="middle" font-size="10" class="txt-t">驅動未熟 / 找不到報價</text>
+      </g>
+
+      <g transform="translate(280,300)">
+        <rect x="-70" y="-22" width="140" height="44" rx="10" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1.5"/>
+        <text x="0" y="-4" text-anchor="middle" font-size="13" font-weight="500" class="txt-p">Cpk 切入</text>
+        <text x="0" y="14" text-anchor="middle" font-size="10" class="txt-t">8bit VGA / XT 主板</text>
+      </g>
+
+      <g transform="translate(120,180)">
+        <rect x="-70" y="-22" width="140" height="44" rx="10" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1.5"/>
+        <text x="0" y="-4" text-anchor="middle" font-size="13" font-weight="500" class="txt-p">壟斷報價權</text>
+        <text x="0" y="14" text-anchor="middle" font-size="10" class="txt-t">囊收全台貿易商</text>
+      </g>
+
+      <path d="M 280 104 Q 360 120 380 160" fill="none" stroke="var(--tq-dark)" stroke-width="2" marker-end="url(#arrow)"/>
+      <path d="M 380 200 Q 360 260 280 276" fill="none" stroke="var(--tq-dark)" stroke-width="2" marker-end="url(#arrow)"/>
+      <path d="M 210 276 Q 140 260 120 200" fill="none" stroke="var(--tq-dark)" stroke-width="2" marker-end="url(#arrow)"/>
+      <path d="M 120 160 Q 140 120 210 104" fill="none" stroke="var(--tq-dark)" stroke-width="2" marker-end="url(#arrow)"/>
+
+      <circle cx="280" cy="180" r="36" fill="var(--tq)" opacity="0.9"/>
+      <text x="280" y="176" text-anchor="middle" font-size="14" font-weight="500" fill="white">Cpk</text>
+      <text x="280" y="192" text-anchor="middle" font-size="10" fill="white" opacity="0.9">時間差</text>
+
+      <text x="340" y="115" font-size="10" class="txt-t">軟體成熟度</text>
+      <text x="340" y="128" font-size="10" class="txt-t">打硬體規格</text>
+      <text x="340" y="245" font-size="10" class="txt-t">低規必要功能</text>
+      <text x="340" y="258" font-size="10" class="txt-t">全性價比</text>
+      <text x="180" y="245" font-size="10" class="txt-t">東歐訂單</text>
+      <text x="180" y="258" font-size="10" class="txt-t">找不到人報價</text>
+      <text x="180" y="115" font-size="10" class="txt-t">流動性枯竭</text>
+      <text x="180" y="128" font-size="10" class="txt-t">自然壟斷</text>
+
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--tq-dark)"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+  <div class="caption">40 年實戰心法：不是追規格，是在市場恐慌與產品成熟度的縫隙中，用軟體成熟度打硬體規格泡沫</div>
+</div>
+
+<!-- ========== PAGE 2: 鑄魂四階段 ========== -->
+<div class="page" data-idx="1">
+  <div class="page-title">鑄魂四階段流程</div>
+  <div class="page-sub">每家公司歷史 FMEA → 專屬黑手魂 → 持續疊代</div>
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 560 380">
+      <line x1="80" y1="40" x2="80" y2="340" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+      <line x1="480" y1="40" x2="480" y2="340" stroke="var(--border)" stroke-width="1" stroke-dasharray="4 4"/>
+
+      <g transform="translate(80, 70)">
+        <circle cx="0" cy="0" r="28" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="2"/>
+        <text x="0" y="5" text-anchor="middle" font-size="16" font-weight="500" class="tq-dark-fill">1</text>
+        <text x="45" y="-8" font-size="15" font-weight="500" class="txt-p">採魂</text>
+        <text x="45" y="10" font-size="11" class="txt-t">撈歷史 FMEA / 客訴 / 設備日誌</text>
+        <text x="45" y="24" font-size="11" class="txt-t">訪談黑手老師傅「土法煉鋼」經驗</text>
+        <rect x="-20" y="-40" width="440" height="80" rx="10" fill="none" stroke="var(--tq)" stroke-width="1" opacity="0.3"/>
+      </g>
+
+      <path d="M 80 100 L 80 130" stroke="var(--tq-dark)" stroke-width="2" marker-end="url(#arrow2)"/>
+
+      <g transform="translate(80, 160)">
+        <circle cx="0" cy="0" r="28" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="2"/>
+        <text x="0" y="5" text-anchor="middle" font-size="16" font-weight="500" class="tq-dark-fill">2</text>
+        <text x="45" y="-8" font-size="15" font-weight="500" class="txt-p">鑄模</text>
+        <text x="45" y="10" font-size="11" class="txt-t">九公理為鑄模 · 客戶歷史為鐵水</text>
+        <text x="45" y="24" font-size="11" class="txt-t">根因 #203 → 203-Acme（供應商標記）</text>
+        <rect x="-20" y="-40" width="440" height="80" rx="10" fill="none" stroke="var(--tq)" stroke-width="1" opacity="0.3"/>
+      </g>
+
+      <path d="M 80 190 L 80 220" stroke="var(--tq-dark)" stroke-width="2" marker-end="url(#arrow2)"/>
+
+      <g transform="translate(80, 250)">
+        <circle cx="0" cy="0" r="28" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="2"/>
+        <text x="0" y="5" text-anchor="middle" font-size="16" font-weight="500" class="tq-dark-fill">3</text>
+        <text x="45" y="-8" font-size="15" font-weight="500" class="txt-p">開眼</text>
+        <text x="45" y="10" font-size="11" class="txt-t">接上資料庫 · SPC 即時監控 · 相標記啟動</text>
+        <text x="45" y="24" font-size="11" class="txt-t">Line 推播：「3號機，進入 203-Acme 預備相」</text>
+        <rect x="-20" y="-40" width="440" height="80" rx="10" fill="none" stroke="var(--tq)" stroke-width="1" opacity="0.3"/>
+      </g>
+
+      <path d="M 80 280 L 80 310" stroke="var(--tq-dark)" stroke-width="2" marker-end="url(#arrow2)"/>
+
+      <g transform="translate(80, 340)">
+        <circle cx="0" cy="0" r="28" fill="var(--tq)" stroke="var(--tq-dark)" stroke-width="2"/>
+        <text x="0" y="5" text-anchor="middle" font-size="16" font-weight="500" fill="white">4</text>
+        <text x="45" y="-8" font-size="15" font-weight="500" class="txt-p">養魂</text>
+        <text x="45" y="10" font-size="11" class="txt-t">每解決一題，魂長大一點 · 929 → 930 → 931</text>
+        <text x="45" y="24" font-size="11" class="txt-t">閉環疊代：新相標記入庫 · 下次更早預警</text>
+        <rect x="-20" y="-40" width="440" height="80" rx="10" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1.5"/>
+      </g>
+
+      <path d="M 520 340 Q 540 340 540 200 Q 540 70 520 70" fill="none" stroke="var(--tq-dark)" stroke-width="1.5" stroke-dasharray="6 3" opacity="0.5"/>
+      <text x="545" y="200" font-size="10" class="txt-t" transform="rotate(90, 545, 200)">持續疊代</text>
+
+      <defs>
+        <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--tq-dark)"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+  <div class="caption">鑄魂 = 讓 AI 成為每家公司「活著的品質記憶」。不在現場，但每個異常都帶著你的印記。</div>
+</div>
+
+<!-- ========== PAGE 3: Cpk 8D Pipeline ========== -->
+<div class="page" data-idx="2">
+  <div class="page-title">Cpk 8D Pipeline 引擎</div>
+  <div class="page-sub">從單線救火到多流並行 · Minitab 多維化</div>
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 560 360">
+      <g transform="translate(40, 30)">
+        <rect x="0" y="0" width="110" height="280" rx="8" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1" opacity="0.4"/>
+        <text x="55" y="22" text-anchor="middle" font-size="12" font-weight="500" class="txt-p">Stream A</text>
+        <text x="55" y="38" text-anchor="middle" font-size="10" class="txt-t">8bit VGA</text>
+        <rect x="10" y="55" width="90" height="28" rx="6" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1"/>
+        <text x="55" y="74" text-anchor="middle" font-size="10" class="txt-p">D1 標記相</text>
+        <rect x="10" y="95" width="90" height="28" rx="6" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1"/>
+        <text x="55" y="114" text-anchor="middle" font-size="10" class="txt-p">D2 根因匹配</text>
+        <rect x="10" y="135" width="90" height="28" rx="6" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1"/>
+        <text x="55" y="154" text-anchor="middle" font-size="10" class="txt-p">D3 時間差</text>
+        <rect x="10" y="175" width="90" height="28" rx="6" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1"/>
+        <text x="55" y="194" text-anchor="middle" font-size="10" class="txt-p">D4 Cpk決策</text>
+        <rect x="10" y="215" width="90" height="28" rx="6" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1"/>
+        <text x="55" y="234" text-anchor="middle" font-size="10" class="txt-p">D5-D7 疊代</text>
+        <rect x="10" y="255" width="90" height="20" rx="6" fill="var(--tq)" opacity="0.8"/>
+        <text x="55" y="269" text-anchor="middle" font-size="9" fill="white">D8 標記入庫</text>
+      </g>
+
+      <g transform="translate(165, 30)">
+        <rect x="0" y="0" width="110" height="280" rx="8" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1" opacity="0.4"/>
+        <text x="55" y="22" text-anchor="middle" font-size="12" font-weight="500" class="txt-p">Stream B</text>
+        <text x="55" y="38" text-anchor="middle" font-size="10" class="txt-t">XT 主板</text>
+        <rect x="10" y="55" width="90" height="28" rx="6" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1"/><text x="55" y="74" text-anchor="middle" font-size="10" class="txt-p">D1 標記相</text>
+        <rect x="10" y="95" width="90" height="28" rx="6" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1"/><text x="55" y="114" text-anchor="middle" font-size="10" class="txt-p">D2 根因匹配</text>
+        <rect x="10" y="135" width="90" height="28" rx="6" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1"/><text x="55" y="154" text-anchor="middle" font-size="10" class="txt-p">D3 時間差</text>
+        <rect x="10" y="175" width="90" height="28" rx="6" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1"/><text x="55" y="194" text-anchor="middle" font-size="10" class="txt-p">D4 Cpk決策</text>
+        <rect x="10" y="215" width="90" height="28" rx="6" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1"/><text x="55" y="234" text-anchor="middle" font-size="10" class="txt-p">D5-D7 疊代</text>
+        <rect x="10" y="255" width="90" height="20" rx="6" fill="var(--tq)" opacity="0.8"/><text x="55" y="269" text-anchor="middle" font-size="9" fill="white">D8 標記入庫</text>
+      </g>
+
+      <g transform="translate(290, 30)">
+        <rect x="0" y="0" width="110" height="280" rx="8" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1" opacity="0.4"/>
+        <text x="55" y="22" text-anchor="middle" font-size="12" font-weight="500" class="txt-p">Stream C</text>
+        <text x="55" y="38" text-anchor="middle" font-size="10" class="txt-t">聲卡升級</text>
+        <rect x="10" y="55" width="90" height="28" rx="6" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1"/><text x="55" y="74" text-anchor="middle" font-size="10" class="txt-p">D1 標記相</text>
+        <rect x="10" y="95" width="90" height="28" rx="6" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1"/><text x="55" y="114" text-anchor="middle" font-size="10" class="txt-p">D2 根因匹配</text>
+        <rect x="10" y="135" width="90" height="28" rx="6" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1"/><text x="55" y="154" text-anchor="middle" font-size="10" class="txt-p">D3 時間差</text>
+        <rect x="10" y="175" width="90" height="28" rx="6" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1"/><text x="55" y="194" text-anchor="middle" font-size="10" class="txt-p">D4 Cpk決策</text>
+        <rect x="10" y="215" width="90" height="28" rx="6" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1"/><text x="55" y="234" text-anchor="middle" font-size="10" class="txt-p">D5-D7 疊代</text>
+        <rect x="10" y="255" width="90" height="20" rx="6" fill="var(--tq)" opacity="0.8"/><text x="55" y="269" text-anchor="middle" font-size="9" fill="white">D8 標記入庫</text>
+      </g>
+
+      <g transform="translate(415, 30)">
+        <rect x="0" y="0" width="110" height="280" rx="8" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1" opacity="0.4"/>
+        <text x="55" y="22" text-anchor="middle" font-size="12" font-weight="500" class="txt-p">Stream D</text>
+        <text x="55" y="38" text-anchor="middle" font-size="10" class="txt-t">卡拉 OK 套件</text>
+        <rect x="10" y="55" width="90" height="28" rx="6" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1"/><text x="55" y="74" text-anchor="middle" font-size="10" class="txt-p">D1 標記相</text>
+        <rect x="10" y="95" width="90" height="28" rx="6" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1"/><text x="55" y="114" text-anchor="middle" font-size="10" class="txt-p">D2 根因匹配</text>
+        <rect x="10" y="135" width="90" height="28" rx="6" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1"/><text x="55" y="154" text-anchor="middle" font-size="10" class="txt-p">D3 時間差</text>
+        <rect x="10" y="175" width="90" height="28" rx="6" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1"/><text x="55" y="194" text-anchor="middle" font-size="10" class="txt-p">D4 Cpk決策</text>
+        <rect x="10" y="215" width="90" height="28" rx="6" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1"/><text x="55" y="234" text-anchor="middle" font-size="10" class="txt-p">D5-D7 疊代</text>
+        <rect x="10" y="255" width="90" height="20" rx="6" fill="var(--tq)" opacity="0.8"/><text x="55" y="269" text-anchor="middle" font-size="9" fill="white">D8 標記入庫</text>
+      </g>
+
+      <rect x="150" y="318" width="260" height="28" rx="8" fill="var(--tq-mid)" stroke="var(--tq)" stroke-width="1"/>
+      <text x="280" y="336" text-anchor="middle" font-size="11" font-weight="500" class="txt-p">共享：相標記資料庫 + 929 根因庫 + 九公理框架</text>
+    </svg>
+  </div>
+  <div class="caption">傳統 8D 串行：一題走完才能走下一題。Cpk 8D 並行：四條產線同時監控，共享根因智慧，各自獨立決策。</div>
+</div>
+
+<!-- ========== PAGE 4: Checkpoint 雷達 ========== -->
+<div class="page" data-idx="3">
+  <div class="page-title">多維度 Checkpoint 雷達</div>
+  <div class="page-sub">五維佈雷 · 觀察下一個相從哪條路徑冒出</div>
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 560 360">
+      <g transform="translate(280, 180)">
+        <polygon points="0,-120 114,-37 70,97 -70,97 -114,-37" fill="none" stroke="var(--border)" stroke-width="1" opacity="0.4"/>
+        <polygon points="0,-90 85.5,-28 52.5,73 -52.5,73 -85.5,-28" fill="none" stroke="var(--border)" stroke-width="1" opacity="0.4"/>
+        <polygon points="0,-60 57,-18 35,48 -35,48 -57,-18" fill="none" stroke="var(--border)" stroke-width="1" opacity="0.4"/>
+        <polygon points="0,-30 28.5,-9 17.5,24 -17.5,24 -28.5,-9" fill="none" stroke="var(--border)" stroke-width="1" opacity="0.4"/>
+
+        <line x1="0" y1="0" x2="0" y2="-120" stroke="var(--border)" stroke-width="1" opacity="0.3"/>
+        <line x1="0" y1="0" x2="114" y2="-37" stroke="var(--border)" stroke-width="1" opacity="0.3"/>
+        <line x1="0" y1="0" x2="70" y2="97" stroke="var(--border)" stroke-width="1" opacity="0.3"/>
+        <line x1="0" y1="0" x2="-70" y2="97" stroke="var(--border)" stroke-width="1" opacity="0.3"/>
+        <line x1="0" y1="0" x2="-114" y2="-37" stroke="var(--border)" stroke-width="1" opacity="0.3"/>
+
+        <polygon points="0,-105 95,-30 55,80 -50,75 -90,-25" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="2" opacity="0.6"/>
+
+        <text x="0" y="-132" text-anchor="middle" font-size="12" font-weight="500" class="txt-p">技術成熟度</text>
+        <text x="0" y="-144" text-anchor="middle" font-size="9" class="txt-t">大模型幻覺率</text>
+        <text x="135" y="-42" text-anchor="start" font-size="12" font-weight="500" class="txt-p">供應鏈流動性</text>
+        <text x="135" y="-30" text-anchor="start" font-size="9" class="txt-t">H100 交期</text>
+        <text x="85" y="115" text-anchor="start" font-size="12" font-weight="500" class="txt-p">客戶恐慌指數</text>
+        <text x="85" y="127" text-anchor="start" font-size="9" class="txt-t">POC 失敗率</text>
+        <text x="-85" y="115" text-anchor="end" font-size="12" font-weight="500" class="txt-p">法規地緣</text>
+        <text x="-85" y="127" text-anchor="end" font-size="9" class="txt-t">出口管制升級</text>
+        <text x="-135" y="-42" text-anchor="end" font-size="12" font-weight="500" class="txt-p">能耗硬限制</text>
+        <text x="-135" y="-30" text-anchor="end" font-size="9" class="txt-t">電價占 OPEX</text>
+
+        <circle cx="0" cy="-105" r="5" fill="var(--tq)" stroke="white" stroke-width="1.5"/>
+        <circle cx="95" cy="-30" r="5" fill="var(--tq)" stroke="white" stroke-width="1.5"/>
+        <circle cx="55" cy="80" r="5" fill="var(--tq)" stroke="white" stroke-width="1.5"/>
+        <circle cx="-50" cy="75" r="5" fill="var(--tq)" stroke="white" stroke-width="1.5"/>
+        <circle cx="-90" cy="-25" r="5" fill="var(--tq)" stroke="white" stroke-width="1.5"/>
+
+        <circle cx="0" cy="0" r="6" fill="var(--tq-dark)"/>
+        <text x="0" y="4" text-anchor="middle" font-size="8" fill="white" font-weight="500">Cpk</text>
+      </g>
+
+      <g transform="translate(40, 310)">
+        <rect x="0" y="0" width="12" height="12" rx="3" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1"/>
+        <text x="20" y="10" font-size="10" class="txt-s">黃燈閾值 = 預備相轉移</text>
+        <rect x="160" y="0" width="12" height="12" rx="3" fill="var(--tq)" opacity="0.7"/>
+        <text x="180" y="10" font-size="10" class="txt-s">紅燈閾值 = 立即決策</text>
+        <rect x="310" y="0" width="12" height="12" rx="3" fill="var(--tq-dark)"/>
+        <text x="330" y="10" font-size="10" class="txt-s">中心 = 當前相位置</text>
+      </g>
+    </svg>
+  </div>
+  <div class="caption">五維佈雷不是預測未來，是預備好當未來從某條路徑冒出時，你已標記好上一相、準備好下一相的 Cpk 決策。</div>
+</div>
+
+<!-- ========== PAGE 5: 閉源黑手伺服器架構 ========== -->
+<div class="page" data-idx="4">
+  <div class="page-title">閉源顧問黑手 AI 伺服器</div>
+  <div class="page-sub">任意資料庫外掛 · 不換系統 · 加一個顧問腦袋</div>
+  <div class="diagram-wrap">
+    <svg viewBox="0 0 560 380">
+      <g transform="translate(40, 40)">
+        <rect x="0" y="0" width="120" height="50" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+        <text x="60" y="22" text-anchor="middle" font-size="11" font-weight="500" class="txt-p">客戶 ERP</text>
+        <text x="60" y="38" text-anchor="middle" font-size="9" class="txt-t">SAP / 鼎新</text>
+      </g>
+      <g transform="translate(40, 105)">
+        <rect x="0" y="0" width="120" height="50" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+        <text x="60" y="22" text-anchor="middle" font-size="11" font-weight="500" class="txt-p">客戶 MES</text>
+        <text x="60" y="38" text-anchor="middle" font-size="9" class="txt-t">製造執行系統</text>
+      </g>
+      <g transform="translate(40, 170)">
+        <rect x="0" y="0" width="120" height="50" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+        <text x="60" y="22" text-anchor="middle" font-size="11" font-weight="500" class="txt-p">SPC 資料庫</text>
+        <text x="60" y="38" text-anchor="middle" font-size="9" class="txt-t">MySQL / SQL Server</text>
+      </g>
+      <g transform="translate(40, 235)">
+        <rect x="0" y="0" width="120" height="50" rx="8" fill="var(--surface)" stroke="var(--border)" stroke-width="1"/>
+        <text x="60" y="22" text-anchor="middle" font-size="11" font-weight="500" class="txt-p">Excel / CSV</text>
+        <text x="60" y="38" text-anchor="middle" font-size="9" class="txt-t">現場手動記錄</text>
+      </g>
+
+      <g transform="translate(190, 120)">
+        <rect x="0" y="0" width="100" height="100" rx="10" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="1.5" stroke-dasharray="4 2"/>
+        <text x="50" y="40" text-anchor="middle" font-size="11" font-weight="500" class="txt-p">資料接頭層</text>
+        <text x="50" y="58" text-anchor="middle" font-size="9" class="txt-t">Universal DB</text>
+        <text x="50" y="72" text-anchor="middle" font-size="9" class="txt-t">Connector</text>
+      </g>
+
+      <path d="M 160 65 L 190 140" stroke="var(--border)" stroke-width="1.5" marker-end="url(#arrow3)"/>
+      <path d="M 160 130 L 190 155" stroke="var(--border)" stroke-width="1.5" marker-end="url(#arrow3)"/>
+      <path d="M 160 195 L 190 170" stroke="var(--border)" stroke-width="1.5" marker-end="url(#arrow3)"/>
+      <path d="M 160 260 L 190 200" stroke="var(--border)" stroke-width="1.5" marker-end="url(#arrow3)"/>
+
+      <g transform="translate(320, 60)">
+        <rect x="0" y="0" width="200" height="220" rx="12" fill="var(--tq-light)" stroke="var(--tq)" stroke-width="2"/>
+        <text x="100" y="24" text-anchor="middle" font-size="14" font-weight="500" class="txt-p">翟氏顧問 AI 伺服器</text>
+        <text x="100" y="40" text-anchor="middle" font-size="10" class="txt-t">閉源核心 · 鑄魂引擎</text>
+        <rect x="15" y="55" width="170" height="36" rx="6" fill="var(--tq-mid)" stroke="var(--tq)" stroke-width="1"/>
+        <text x="100" y="72" text-anchor="middle" font-size="10" font-weight="500" class="txt-p">九公理邏輯引擎</text>
+        <text x="100" y="84" text-anchor="middle" font-size="9" class="txt-t">系統性偏移 / 異常識別 / 決策建議</text>
+        <rect x="15" y="100" width="170" height="36" rx="6" fill="var(--tq-mid)" stroke="var(--tq)" stroke-width="1"/>
+        <text x="100" y="117" text-anchor="middle" font-size="10" font-weight="500" class="txt-p">929 根因庫 + 鑄魂</text>
+        <text x="100" y="129" text-anchor="middle" font-size="9" class="txt-t">客戶特有標記：203-Acme</text>
+        <rect x="15" y="145" width="170" height="36" rx="6" fill="var(--tq-mid)" stroke="var(--tq)" stroke-width="1"/>
+        <text x="100" y="162" text-anchor="middle" font-size="10" font-weight="500" class="txt-p">Cpk 8D Pipeline</text>
+        <text x="100" y="174" text-anchor="middle" font-size="9" class="txt-t">多流並行 · 相標記 · 持續疊代</text>
+        <rect x="15" y="190" width="170" height="22" rx="6" fill="var(--tq)" opacity="0.8"/>
+        <text x="100" y="205" text-anchor="middle" font-size="9" fill="white" font-weight="500">Checkpoint 雷達監控層</text>
+      </g>
+
+      <path d="M 290 170 L 320 170" stroke="var(--tq-dark)" stroke-width="2.5" marker-end="url(#arrow3)"/>
+
+      <g transform="translate(320, 300)">
+        <rect x="0" y="0" width="60" height="50" rx="8" fill="var(--surface-raised)" stroke="var(--border)" stroke-width="1"/>
+        <text x="30" y="22" text-anchor="middle" font-size="9" font-weight="500" class="txt-p">Web</text>
+        <text x="30" y="36" text-anchor="middle" font-size="8" class="txt-t">儀表板</text>
+      </g>
+      <g transform="translate(395, 300)">
+        <rect x="0" y="0" width="60" height="50" rx="8" fill="var(--surface-raised)" stroke="var(--border)" stroke-width="1"/>
+        <text x="30" y="22" text-anchor="middle" font-size="9" font-weight="500" class="txt-p">Line</text>
+        <text x="30" y="36" text-anchor="middle" font-size="8" class="txt-t">黑手推播</text>
+      </g>
+      <g transform="translate(470, 300)">
+        <rect x="0" y="0" width="50" height="50" rx="8" fill="var(--surface-raised)" stroke="var(--border)" stroke-width="1"/>
+        <text x="25" y="22" text-anchor="middle" font-size="9" font-weight="500" class="txt-p">語音</text>
+        <text x="25" y="36" text-anchor="middle" font-size="8" class="txt-t">機台邊</text>
+      </g>
+
+      <path d="M 370 280 L 350 300" stroke="var(--border)" stroke-width="1.5" marker-end="url(#arrow3)"/>
+      <path d="M 420 280 L 425 300" stroke="var(--border)" stroke-width="1.5" marker-end="url(#arrow3)"/>
+      <path d="M 470 280 L 495 300" stroke="var(--border)" stroke-width="1.5" marker-end="url(#arrow3)"/>
+
+      <defs>
+        <marker id="arrow3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="var(--text-t)"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+  <div class="caption">不換 ERP、不換 MES、黑手不用學新系統。翟顧問坐在你家資料庫旁邊，每天幫你看數據、找根因、下決策。</div>
+</div>
+
+<!-- Navigation -->
+<div class="nav-bar">
+  <button class="nav-btn" id="prevBtn">&#9664;</button>
+  <div class="dots" id="dots">
+    <span class="dot active" data-idx="0"></span>
+    <span class="dot" data-idx="1"></span>
+    <span class="dot" data-idx="2"></span>
+    <span class="dot" data-idx="3"></span>
+    <span class="dot" data-idx="4"></span>
+  </div>
+  <button class="nav-btn" id="nextBtn">&#9654;</button>
+</div>
+
+<script>
+(function(){
+  const pages = document.querySelectorAll('#cpk-report .page');
+  const dots = document.querySelectorAll('#cpk-report .dot');
+  const pageNum = document.getElementById('pageNum');
+  let current = 0;
+
+  function show(idx) {
+    if (idx < 0) idx = pages.length - 1;
+    if (idx >= pages.length) idx = 0;
+    current = idx;
+    pages.forEach(p => p.classList.remove('active'));
+    dots.forEach(d => d.classList.remove('active'));
+    pages[current].classList.add('active');
+    dots[current].classList.add('active');
+    if (pageNum) pageNum.textContent = current + 1;
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => show(current - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => show(current + 1));
+  dots.forEach(d => d.addEventListener('click', () => show(parseInt(d.dataset.idx))));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') show(current - 1);
+    if (e.key === 'ArrowRight') show(current + 1);
+  });
+})();
+</script>
+
+</div>
+</body>
+</html>
